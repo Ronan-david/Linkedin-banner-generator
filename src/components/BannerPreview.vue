@@ -167,7 +167,7 @@
     }
     
     .text-area {
-      flex: 2;
+      width: 60%;
       padding: 40px;
       display: flex;
       flex-direction: column;
@@ -199,6 +199,7 @@
     h2 { margin: 0; line-height: 1.4; font-weight: 400; opacity: 0.9; }
     
     .skills-area {
+      width: 40%;
       background: rgba(255,255,255,0.1);
       backdrop-filter: blur(5px);
       padding: 20px;

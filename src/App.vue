@@ -5,14 +5,12 @@
   import BaseModal from './components/BaseModal.vue';
   import type { BannerState } from './types.ts';
   
-  // --- Déclarations Globales ---
   declare global {
     interface Window {
       html2canvas: any;
     }
   }
   
-  // --- État ---
   const bannerState = reactive<BannerState>({
     backgroundColor: '#1E1E1E',
     title: 'Développeur Fullstack',
@@ -22,12 +20,10 @@
     skills: []
   });
   
-  // État pour la modale de résultat
   const isResultModalOpen = ref(false);
   const generatedImageSrc = ref('');
   const isGenerating = ref(false);
   
-  // --- Logique de chargement (Vanilla JS) pour le playground ---
   const loadHtml2Canvas = (): Promise<void> => {
     return new Promise((resolve, reject) => {
       if (window.html2canvas) return resolve();
@@ -135,7 +131,6 @@
   .top-bar h2 { font-size: 1.2rem; margin: 0; }
   .workspace { display: flex; flex-direction: column; }
   
-  /* Bouton Générer */
   .generate-btn {
     background: #0a66c2;
     color: white;
@@ -150,7 +145,6 @@
   .generate-btn:hover { background: #004182; }
   .generate-btn:disabled { background: #ccc; cursor: not-allowed; }
   
-  /* --- Styles spécifiques à la Modale de Résultat --- */
   .result-container {
     display: flex;
     flex-direction: column;
@@ -171,7 +165,7 @@
     overflow: hidden;
     border: 1px solid #eee;
     box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    background: #f0f2f5; /* Pour voir la transparence si besoin */
+    background: #f0f2f5;
   }
   
   .preview-img {
@@ -198,10 +192,11 @@
     font-weight: 500;
     color: #555;
   }
+  
   .secondary-btn:hover { background: #f9f9f9; }
   
   .primary-download-btn {
-    background: #057642; /* LinkedIn Green style for success action */
+    background: #057642;
     color: white;
     border: none;
     padding: 8px 20px;
@@ -212,5 +207,6 @@
     align-items: center;
     gap: 8px;
   }
+
   .primary-download-btn:hover { background: #046236; }
   </style>

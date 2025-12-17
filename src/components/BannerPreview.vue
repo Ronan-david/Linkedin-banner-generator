@@ -1,22 +1,20 @@
 <script setup lang="ts">
     import { ref } from 'vue';
-    import type { BannerState, SkillIcon } from './types.ts';
+    import type { BannerState, SkillIcon } from '../types.ts';
     import BaseModal from './BaseModal.vue';
     
     const props = defineProps<{
       state: BannerState
     }>();
     
-    // --- Logique des Modales ---
     const isBgModalOpen = ref(false);
     const isTextModalOpen = ref(false);
     
-    // --- Logique du Drag & Drop ---
     const onDrop = (event: DragEvent) => {
       const data = event.dataTransfer?.getData('application/json');
       if (data) {
         const skill = JSON.parse(data) as SkillIcon;
-        // On évite les doublons par ID
+
         if (!props.state.skills.find(s => s.id === skill.id)) {
           props.state.skills.push(skill);
         }
@@ -140,6 +138,8 @@
     }
     
     .banner {
+      width: 1584px; 
+      height: 396px;
       box-shadow: 0 15px 40px rgba(0,0,0,0.1);
       position: relative;
       display: flex;
@@ -166,7 +166,6 @@
       height: 100%;
     }
     
-    /* Zone Gauche */
     .text-area {
       flex: 2;
       padding: 40px;
@@ -244,15 +243,17 @@
       gap: 6px;
       cursor: default;
     }
+
+    .skill-badge:hover .remove { display: block;}
     
     .remove {
       cursor: pointer;
       opacity: 0.7;
       font-size: 1.1em;
+      display: none;
     }
     .remove:hover { opacity: 1; }
     
-    /* Form Styles dans la modale */
     .form-group { margin-bottom: 15px; }
     .form-row { margin-bottom: 15px; }
     .three-cols { display: grid; grid-template-columns: 1fr 50px 1fr; gap: 10px; }
